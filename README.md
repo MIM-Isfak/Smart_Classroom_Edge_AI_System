@@ -30,13 +30,23 @@ The trained model is deployed for local edge inference, allowing the system to o
 
 ## Architecture
 
-![Smart Classroom Edge AI Architecture](./documentation/architecture_diagram.png)
+```mermaid
+flowchart LR
+    subgraph Cloud ["1. Cloud (Training & Export)"]
+        A[Classroom Video Data] --> B[YOLO / Custom Vision Training]
+        B --> C[Export to ONNX Model]
+    end
 
-Classroom video data is collected and used to train the occupancy detection model. The trained model is exported to **ONNX** format for efficient local inference.
+    subgraph Package ["2. Containerization"]
+        C --> D[Docker Image<br/>ONNX Runtime + OpenCV + Streamlit]
+    end
 
-The ONNX model is integrated with the edge application and packaged together with the Streamlit dashboard using Docker. During runtime, video is processed locally, occupancy information is extracted, and the detected occupancy level drives the simulated AC control logic.
-
-The results are displayed through the dashboard for real-time monitoring.
+    subgraph Edge ["3. Edge Device (Local Runtime)"]
+        D --> E[Real-Time Occupancy Detection<br/>LOW / MEDIUM / HIGH]
+        E --> F[Automated AC Control<br/>OFF / 24°C / 20°C]
+        E --> G[Live Streamlit Dashboard]
+    end
+```
 
 ## Project Structure
 
