@@ -1,10 +1,15 @@
 # Smart Classroom Edge AI System
 
-An Edge AI-powered system that detects classroom occupancy from video, performs real-time inference on an edge device, automatically simulates air conditioning control, and provides live monitoring through a web dashboard.
+An Edge AI-powered Smart Classroom system that detects classroom occupancy from video, performs real-time inference on an edge device using ONNX Runtime, automatically simulates air conditioning control, and provides live monitoring through a containerized Streamlit dashboard.
 
 **Course:** Edge Computing | **Instructor:** Thulasee Shan | **University of Jaffna**
 
-> **Note:** This is a fork of the original group project repository: [dilshanrathnaweera/Smart_Classroom_Edge_AI_System](https://github.com/dilshanrathnaweera/Smart_Classroom_Edge_AI_System). I worked on this project as the **Product Owner**. See the team table below.
+> **📌 Repository Attribution & My Role (Product Owner & Edge Systems Contributor)**  
+> This repository is maintained on my profile as a fork of our original group project ([`dilshanrathnaweera/Smart_Classroom_Edge_AI_System`](https://github.com)).  
+> As **Product Owner**, I led end-to-end product execution and contributed directly to technical implementation:
+> - **System Architecture & Product Scope:** Defined system requirements, edge-first architecture (`Capture → Train → ONNX Export → Docker Edge Runtime`), and led the final live demonstration.
+> - **Edge Inference & Containerization:** Integrated the exported `model.onnx` inference pipeline and authored the `Dockerfile` setup for reproducible local deployment.
+> - **Dashboard & Dataset Pipeline:** Built the real-time Streamlit monitoring dashboard (`dashboard/`) and structured the classroom video dataset documentation (`dataset/`).
 
 ---
 
